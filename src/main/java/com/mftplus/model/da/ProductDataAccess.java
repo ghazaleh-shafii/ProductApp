@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductDataAccess {
+public class ProductDataAccess implements AutoCloseable{
     private ConnectionProvider connectionProvider = new ConnectionProvider();
     private Connection connection;
     private PreparedStatement preparedStatement;
@@ -15,13 +15,20 @@ public class ProductDataAccess {
     public void save(Product product) throws SQLException {
         connection = connectionProvider.getConnection();
         preparedStatement = connection.prepareStatement(
-                "INSERT INTO PRODUCTS (ID, NAME, BRAND, PRICE) VALUES (PRODUCT_SEQ.NEXTVAL, ?, ?, ?)"
+                "select product_seq.nextval from dual"
         );
-        preparedStatement.setString(1, product.getName());
-        preparedStatement.setString(2, product.getBrand());
-        preparedStatement.setDouble(3, product.getPrice());
+        ResultSet resultSet = preparedStatement.executeQuery();
+        resultSet.next();
+        product.setId(resultSet.getLong("nextval"));
+        preparedStatement = connection.prepareStatement(
+                "INSERT INTO PRODUCTS(ID, NAME, BRAND, PRICE) VALUES(?,?,?,?)"
+        );
+        preparedStatement.setLong(1, product.getId());
+        preparedStatement.setString(2, product.getName());
+        preparedStatement.setString(3, product.getBrand());
+        preparedStatement.setDouble(4, product.getPrice());
         preparedStatement.execute();
-        close();
+
     }
 
     public void update(Product product) throws SQLException {
@@ -34,7 +41,7 @@ public class ProductDataAccess {
         preparedStatement.setDouble(3, product.getPrice());
         preparedStatement.setLong(4, product.getId());
         preparedStatement.execute();
-        close();
+
     }
 
     public void deleteById(Long productId) throws SQLException {
@@ -44,7 +51,7 @@ public class ProductDataAccess {
         );
         preparedStatement.setLong(1, productId);
         preparedStatement.execute();
-        close();
+
     }
 
     public Product findById(Long productId) throws SQLException {
@@ -64,9 +71,10 @@ public class ProductDataAccess {
                     .price(resultSet.getDouble("PRICE"))
                     .build();
         }
-        close();
+
         return product;
     }
+
 
     public List<Product> findAll() throws SQLException {
         connection = connectionProvider.getConnection();
@@ -86,11 +94,13 @@ public class ProductDataAccess {
                     .build();
             productList.add(product);
         }
-        close();
+
         return productList;
     }
 
+    @Override
     public void close() throws SQLException {
+        System.out.println("close connection");
         preparedStatement.close();
         connection.close();
     }
