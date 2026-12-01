@@ -13,7 +13,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 
 public class Product {
-    private long id;
+    private Long id;
     private String name;
     private String brand;
     private double price;
