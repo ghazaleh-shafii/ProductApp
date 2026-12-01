@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductDataAccess implements AutoCloseable{
+public class ProductDa implements AutoCloseable{
     private ConnectionProvider connectionProvider = new ConnectionProvider();
     private Connection connection;
     private PreparedStatement preparedStatement;

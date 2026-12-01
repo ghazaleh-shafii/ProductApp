@@ -10,7 +10,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ProductDataAccessTest {
-    ProductDataAccess productDa = new ProductDataAccess();
+    ProductDa productDa = new ProductDa();
     Product product;
 
     @BeforeEach
