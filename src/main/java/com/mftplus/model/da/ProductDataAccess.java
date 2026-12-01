@@ -1,7 +1,7 @@
-package com.mftplus;
+package com.mftplus.model.da;
 
-import com.mftplus.model.Product;
-import com.mftplus.utils.ConnectionProvider;
+import com.mftplus.model.entity.Product;
+import com.mftplus.model.utils.ConnectionProvider;
 
 import java.sql.*;
 import java.util.ArrayList;

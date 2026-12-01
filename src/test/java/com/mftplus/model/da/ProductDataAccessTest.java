@@ -1,7 +1,6 @@
-package com.mftplus.da;
+package com.mftplus.model.da;
 
-import com.mftplus.ProductDataAccess;
-import com.mftplus.model.Product;
+import com.mftplus.model.entity.Product;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package com.mftplus.model;
+package com.mftplus.model.entity;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

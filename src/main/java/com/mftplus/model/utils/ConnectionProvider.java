@@ -1,4 +1,4 @@
-package com.mftplus.utils;
+package com.mftplus.model.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
