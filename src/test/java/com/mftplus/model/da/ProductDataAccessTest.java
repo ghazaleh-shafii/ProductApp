@@ -25,20 +25,23 @@ public class ProductDataAccessTest {
     @Test
     public void saveTest() throws SQLException {
         productDa.save(product);
-        List<Product> products = productDa.findAll();
-        assertFalse(products.isEmpty());
+        Product foundProduct = productDa.findById(product.getId());
+        assertEquals(product.getId(), foundProduct.getId());
+        assertEquals(product.getName(), foundProduct.getName());
+        assertEquals(product.getBrand(), foundProduct.getBrand());
+        assertEquals(product.getPrice(), foundProduct.getPrice());
     }
 
     @Test
     public void updateTest() throws SQLException {
-        product.setId(1L);
+        productDa.save(product);
         product.setName("Mobile");
         product.setBrand("Samsung");
         product.setPrice(30000.0);
         productDa.update(product);
 
-        Product foundProduct = productDa.findById(1L);
-        assertNotNull(foundProduct);
+        Product foundProduct = productDa.findById(product.getId());
+        assertEquals(product.getId(), foundProduct.getId());
         assertEquals("Mobile", foundProduct.getName());
         assertEquals("Samsung", foundProduct.getBrand());
         assertEquals(30000.0, foundProduct.getPrice());
@@ -46,21 +49,29 @@ public class ProductDataAccessTest {
 
     @Test
     public void deleteTest() throws SQLException {
-        productDa.deleteById(1L);
+        productDa.save(product);
+        productDa.deleteById(product.getId());
 
-        Product foundProduct = productDa.findById(1L);
+        Product foundProduct = productDa.findById(product.getId());
         assertNull(foundProduct);
     }
 
     @Test
     public void findByIdTest() throws SQLException {
-        Product foundProduct = productDa.findById(1L);
-        assertNotNull(foundProduct);
+        productDa.save(product);
+        Product foundProduct = productDa.findById(product.getId());
+        assertEquals(product.getId(), foundProduct.getId());
+        assertEquals(product.getName(), foundProduct.getName());
+        assertEquals(product.getBrand(), foundProduct.getBrand());
+        assertEquals(product.getPrice(), foundProduct.getPrice());
     }
 
     @Test
     public void findAllTest() throws SQLException {
+        productDa.save(product);
+        productDa.save(product);
+        productDa.save(product);
         List<Product> foundProducts = productDa.findAll();
-        assertNotNull(foundProducts);
+        assertEquals(3, foundProducts.size());
     }
 }
